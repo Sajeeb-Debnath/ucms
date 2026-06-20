@@ -7,6 +7,7 @@ public class Dashboard extends JFrame {
     JButton btnAdvisor;
     JButton btnEvent;
     JButton btnMembership;
+    JButton btnParticipation;
     JButton btnPayment;
     JButton btnExit;
 
@@ -15,7 +16,7 @@ public class Dashboard extends JFrame {
     public Dashboard() {
 
         setTitle("University Club Management System");
-        setSize(1200,700);
+        setSize(1300,800);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -34,31 +35,35 @@ public class Dashboard extends JFrame {
         add(title);
 
         btnStudent = new JButton("Student Management");
-        btnStudent.setBounds(20,100,220,50);
+        btnStudent.setBounds(20,80,220,45);
         add(btnStudent);
 
         btnClub = new JButton("Club Management");
-        btnClub.setBounds(20,170,220,50);
+        btnClub.setBounds(20,135,220,45);
         add(btnClub);
 
         btnAdvisor = new JButton("Advisor Management");
-        btnAdvisor.setBounds(20,240,220,50);
+        btnAdvisor.setBounds(20,190,220,45);
         add(btnAdvisor);
 
         btnEvent = new JButton("Event Management");
-        btnEvent.setBounds(20,310,220,50);
+        btnEvent.setBounds(20,245,220,45);
         add(btnEvent);
 
         btnMembership = new JButton("Membership Management");
-        btnMembership.setBounds(20,380,220,50);
+        btnMembership.setBounds(20,300,220,45);
         add(btnMembership);
 
+        btnParticipation = new JButton("Participation Management");
+        btnParticipation.setBounds(20,410,220,45);
+        add(btnParticipation);
+
         btnPayment = new JButton("Payment Management");
-        btnPayment.setBounds(20,450,220,50);
+        btnPayment.setBounds(20,355,220,45);
         add(btnPayment);
 
         btnExit = new JButton("Exit");
-        btnExit.setBounds(20,520,220,50);
+        btnExit.setBounds(20,465,220,45);
         add(btnExit);
 
         contentPanel = new JPanel();
@@ -92,6 +97,10 @@ public class Dashboard extends JFrame {
 
         btnMembership.addActionListener(
                 e -> showMembershipPanel()
+        );
+
+        btnParticipation.addActionListener(
+                e -> showParticipationPanel()
         );
 
         btnPayment.addActionListener(
@@ -169,6 +178,18 @@ public class Dashboard extends JFrame {
                 new MembershipForm()
         );
 
+        contentPanel.repaint();
+    }
+
+    private void showParticipationPanel() {
+
+        clearPanel();
+
+        contentPanel.add(
+            new ParticipationForm()
+        );
+
+        contentPanel.revalidate();
         contentPanel.repaint();
     }
 
