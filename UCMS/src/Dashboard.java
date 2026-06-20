@@ -24,7 +24,6 @@ public class Dashboard extends JFrame {
         JLabel title = new JLabel(
                 "UNIVERSITY CLUB MANAGEMENT SYSTEM"
         );
-
         title.setBounds(350,20,500,40);
         title.setFont(
                 new java.awt.Font("Arial",
