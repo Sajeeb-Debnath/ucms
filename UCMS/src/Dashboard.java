@@ -9,6 +9,7 @@ public class Dashboard extends JFrame {
     JButton btnMembership;
     JButton btnParticipation;
     JButton btnPayment;
+    JButton btnAward;
     JButton btnExit;
 
     JPanel contentPanel;
@@ -35,35 +36,39 @@ public class Dashboard extends JFrame {
         add(title);
 
         btnStudent = new JButton("Student Management");
-        btnStudent.setBounds(20,80,220,45);
+        btnStudent.setBounds(20,90,220,40);
         add(btnStudent);
 
         btnClub = new JButton("Club Management");
-        btnClub.setBounds(20,135,220,45);
+        btnClub.setBounds(20,140,220,40);
         add(btnClub);
 
         btnAdvisor = new JButton("Advisor Management");
-        btnAdvisor.setBounds(20,190,220,45);
+        btnAdvisor.setBounds(20,190,220,40);
         add(btnAdvisor);
 
         btnEvent = new JButton("Event Management");
-        btnEvent.setBounds(20,245,220,45);
+        btnEvent.setBounds(20,240,220,40);
         add(btnEvent);
 
         btnMembership = new JButton("Membership Management");
-        btnMembership.setBounds(20,300,220,45);
+        btnMembership.setBounds(20,290,220,40);
         add(btnMembership);
 
         btnParticipation = new JButton("Participation Management");
-        btnParticipation.setBounds(20,410,220,45);
+        btnParticipation.setBounds(20,390,220,40);
         add(btnParticipation);
 
         btnPayment = new JButton("Payment Management");
-        btnPayment.setBounds(20,355,220,45);
+        btnPayment.setBounds(20,340,220,40);
         add(btnPayment);
 
+        btnAward = new JButton("Award Management");
+        btnAward.setBounds(20,440,220,40);
+        add(btnAward);
+
         btnExit = new JButton("Exit");
-        btnExit.setBounds(20,465,220,45);
+        btnExit.setBounds(20,490,220,40);
         add(btnExit);
 
         contentPanel = new JPanel();
@@ -105,6 +110,10 @@ public class Dashboard extends JFrame {
 
         btnPayment.addActionListener(
                 e -> showPaymentPanel()
+        );
+
+        btnAward.addActionListener(
+                e -> showAwardPanel()
         );
 
         btnExit.addActionListener(
@@ -203,6 +212,18 @@ public class Dashboard extends JFrame {
 
         contentPanel.repaint();
     }
+
+    private void showAwardPanel() {
+
+        clearPanel();
+
+        contentPanel.add(
+            new AwardForm()
+        );
+
+        contentPanel.revalidate();
+        contentPanel.repaint();
+}
 
     public static void main(String[] args) {
         new Dashboard();
